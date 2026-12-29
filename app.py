@@ -96,7 +96,7 @@ with tab_overview:
             "rul_ensemble_test_rmse": "RUL ensemble RMSE",
         }),
         hide_index=True,
-        use_container_width=True,
+        width="stretch",
     )
 
     left, right = st.columns(2)
@@ -120,7 +120,7 @@ with tab_anomaly:
 
     comparison = load_csv(TABLES_DIR / f"anomaly_model_comparison_{subset}.csv")
     comparison["model"] = comparison["model"].map(MODEL_NAMES)
-    st.dataframe(comparison, hide_index=True, use_container_width=True)
+    st.dataframe(comparison, hide_index=True, width="stretch")
     # sort=False keeps the table's order (best PR-AUC first) instead of alphabetical
     st.bar_chart(comparison.set_index("model")[["pr_auc", "roc_auc"]],
                  stack=False, horizontal=True, sort=False)
@@ -168,7 +168,7 @@ with tab_rul:
             "R²": t["r2"],
             "NASA score": t["nasa_score"],
         })
-    st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     st.caption(f"Scored on {rul['n_test_engines']} official test engines "
                f"(one prediction per engine, at its last observed cycle). "
                f"Best model by validation RMSE: "
@@ -192,5 +192,5 @@ with tab_rul:
         preds.reindex(preds["error"].abs().sort_values(ascending=False).index)
         [["unit_id", "actual_rul", "predicted_rul", "error"]].head(10),
         hide_index=True,
-        use_container_width=True,
+        width="stretch",
     )
