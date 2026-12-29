@@ -20,7 +20,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-app = ["streamlit"]
+app = ["streamlit>=1.50"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
